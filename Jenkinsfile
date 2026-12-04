@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    // Use tool names configured in Jenkins
+    tools {
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
+    }
+
     stages {
         stage('SCM Synchronization') {
             steps {
@@ -21,6 +27,7 @@ pipeline {
                 echo '⚙️ Compiling class layers and verifying test logic stability...'
                 bat 'mvn clean package'
             }
+
             post {
                 always {
                     echo '📊 Publishing Unit Test trends to Jenkins Dashboard...'
@@ -34,6 +41,7 @@ pipeline {
         success {
             echo '✅ CI Pipeline completed flawlessly! Code stability confirmed.'
         }
+
         failure {
             echo '❌ CI Pipeline broken. Check console logs for build failures or breaking test regressions.'
         }
